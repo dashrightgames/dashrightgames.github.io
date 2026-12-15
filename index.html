@@ -8,160 +8,253 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Oxidojo · coming soon to Steam">
 <meta property="og:description" content="A precision platformer about Verdi, a young ninja, and the rusty old champion who built every trap to stop you. 96 rooms across 8 worlds.">
-<meta property="og:image" content="https://dashrightgames.com/assets/capsule.png?v=dec15">
+<meta property="og:image" content="https://dashrightgames.com/assets/capsule.png?v=valley1">
 <meta property="og:url" content="https://dashrightgames.com/">
 <link rel="canonical" href="https://dashrightgames.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
+<meta name="author" content="Dash Right Games">
+<meta name="theme-color" content="#0e0e21">
 <style>
-:root{
-  --night:#120a22; --night2:#1c1033; --plum:#3a1d4f; --dusk:#7a2d5c;
-  --sun:#ffb347; --ember:#e8662b; --rust:#9c3d1c; --mint:#3fd0b4;
-  --paper:#f6ead7; --muted:#b7a6c9; --line:rgba(255,255,255,.08);
-  --head:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
-  --body:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
+@font-face{font-family:Valley;src:url("assets/valley.ttf") format("truetype");font-display:swap}
+:root{color-scheme:dark;--night:#0e0e21;--blue:#15152e;--light:#fff5dd;--fog:#c7c7da;--mint:#66f1c2;--gold:#ffbc56;--line:#37334e;--width:min(1160px,90%);--pixel:Valley,"Courier New",monospace}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--paper);font:17px/1.6 var(--body)}
-img{max-width:100%;height:auto;display:block;image-rendering:pixelated}
-a{color:var(--sun)}
-.wrap{width:min(1120px,92vw);margin:0 auto}
-h2{font:800 clamp(1.5rem,3vw,2.1rem)/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .4em;color:var(--sun)}
-h3{font:700 1.1rem/1.3 var(--head);letter-spacing:.04em;margin:0 0 .35em}
-p{margin:0 0 1em}
-.lede{color:var(--muted);max-width:60ch}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;color:var(--light);background:var(--night);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--mint);text-underline-offset:.2em}
+a:hover{color:#fff6dc}
+img,video{display:block;width:100%;height:auto}
+img{image-rendering:pixelated}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;padding:0}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid white;outline-offset:5px}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0}
+p,li,dd{color:var(--fog)}
+.wrap{width:var(--width);margin:auto}
+header{background:#0d0d1e;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff18}
+.bar,.tools,nav,.social,footer .wrap,.actions,.strip{display:flex;align-items:center}
+.bar,footer .wrap{justify-content:space-between}
+.bar{height:72px;width:min(1320px,91%);position:relative}
+.studio img{width:100px}
+nav{gap:clamp(22px,2.8vw,48px);position:absolute;left:50%;transform:translateX(-50%)}
+nav a,.social{text-decoration:none;font-size:16px;line-height:1.5;font-weight:600;color:#f6f1eb}
+nav a:hover,nav a.active,.social:hover{color:var(--mint)}
+.tools{gap:22px}
+.tools .social span{display:none}
+.tools .social{padding:9px}
+.btn,.start{display:inline-flex;align-items:center;justify-content:center;gap:13px;text-decoration:none}
+.primary,.secondary,.start,.press a{--cut:6px;clip-path:polygon(0 var(--cut),var(--cut) var(--cut),var(--cut) 0,calc(100% - var(--cut)) 0,calc(100% - var(--cut)) var(--cut),100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,var(--cut) calc(100% - var(--cut)),0 calc(100% - var(--cut)))}
+.primary,.start{background:var(--mint);color:#09212b;box-shadow:inset 0 3px #b7ffe2,inset 0 -5px #239e92,inset 3px 0 #4edab6,inset -3px 0 #4edab6}
+.primary,.secondary{font-weight:750;font-size:19px;line-height:1.12;min-height:68px;min-width:228px;padding:10px 23px 13px}
+.secondary{background:#19172d;color:var(--light);box-shadow:inset 0 0 0 2px #f3deb6,inset 0 -5px #977e72}
+.secondary svg{color:var(--gold)}
+.primary svg{width:24px;height:24px}
+.primary small{display:block;font-size:13px;margin-top:2px;font-weight:600}
+.primary.mini{--cut:4px;min-height:42px;min-width:0;padding:9px 18px 12px;gap:9px;font-size:16px}
+.mini svg{width:18px;height:18px}
+.primary:is(:hover,:focus-visible),.start:is(:hover,:focus-visible){background:#acffdc;color:#061223}
+.secondary:is(:hover,:focus-visible),.press a:is(:hover,:focus-visible){background:#383351;color:white}
+:is(.primary,.secondary,.press a,.start):focus-visible{box-shadow:inset 0 0 0 4px #fff}
+.hero{--land:clamp(1100px,100vw,1710px);position:relative;text-align:center;isolation:isolate;overflow:hidden}
+.scene{position:absolute;z-index:-1;inset:0;background:url(assets/valley.png) center top/var(--land) auto no-repeat;image-rendering:pixelated}
+.center{padding:calc(var(--land)*.18) 0 50px}
+h1{width:min(50%,780px);margin:auto;filter:drop-shadow(0 6px 0 #08091c60)}
+.hero p{font-size:clamp(18px,1.44vw,22px);line-height:1.46;color:#fff6e7;width:min(90%,29em);text-wrap:balance;margin:0 auto;font-weight:500;text-shadow:0 2px 4px #06071d}
+.actions{gap:18px;justify-content:center;margin:29px auto 21px;filter:drop-shadow(0 4px 0 #080716)}
+.steam{color:#c9c6d7;font-weight:500;font-size:15px;gap:10px;cursor:default}
+.steam svg{width:21px;height:21px}
+.steam:before,.steam:after,.kicker:before,.kicker:after{content:"";width:42px;height:2px;background:linear-gradient(to right,transparent,#847085);margin:0 5px}
+.steam:after,.kicker:after{transform:scaleX(-1)}
+.rule{height:2px;display:flex;align-items:center;justify-content:center;gap:24px;position:relative}
+.rule:before,.rule:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent 3%,#46334a 50%,#db8a46);box-shadow:0 2px #070819}
+.rule:after{transform:scaleX(-1)}
+.rule img{width:48px;transform:translateY(-5px)}
+.pad{padding-block:clamp(62px,6.3vw,104px)}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center}
+.frame,.world a,.gear img{position:relative;border:3px solid #0b091a;outline:2px solid #64435a;box-shadow:0 10px 0 #080819}
+.frame:before,.frame:after{position:absolute;content:"";width:23px;height:23px;border:solid var(--gold);border-width:4px 0 0 4px;top:-6px;left:-6px;pointer-events:none}
+.frame:after{inset:auto -6px -6px auto;transform:rotate(180deg)}
+video{aspect-ratio:16/9;background:#060619}
+.start{position:absolute;inset:0;margin:auto;width:76px;height:60px}
+.start svg{width:26px;height:26px}
+.kicker{display:flex;gap:10px;align-items:center;font:700 14px/1.5 Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mint);margin-bottom:16px}
+.kicker:before,.kicker:after{background:var(--mint);width:28px;margin:0;height:3px}
+.intro .kicker:after{display:none}
+h2,h3{font-family:var(--pixel);text-transform:uppercase;font-weight:400;line-height:1.27;text-wrap:balance}
+h2{font-size:clamp(30px,3vw,46px);letter-spacing:-.02em;margin-bottom:20px;color:var(--light);text-shadow:0 4px #513047}
+.story h2{font-size:clamp(30px,2.65vw,40px)}
+h3{font-size:22px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:76px}
+article{border-top:2px solid var(--line);padding-top:26px}
+article svg{color:var(--mint);width:32px;height:32px;margin-bottom:14px}
+article:nth-child(2) svg{color:#ff8479}article:nth-child(3) svg{color:#8cc8ff}article:nth-child(4) svg{color:var(--gold)}
+ul{padding:0;list-style:none;margin-top:16px}
+li{font-size:16px;line-height:1.5;padding-left:16px;position:relative;margin-top:10px}
+li:before{content:"";width:5px;height:5px;position:absolute;left:0;top:.62em;background:#96778e}
+.band{background:var(--blue);border-block:1px solid #ffffff0c}
+#worlds,#contact{text-align:center}
+#worlds .kicker{justify-content:center}
+#worlds h2{margin-bottom:10px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:34px;margin-top:40px}
+.world a{display:block;position:relative;outline-color:#514760}
+.world a:is(:hover,:focus-visible){outline-color:var(--mint)}
+.world a svg,.original svg{position:absolute;bottom:9px;right:9px;background:#080b1cdb;color:#fff5dc;padding:8px;width:36px;height:36px}
+.original{display:block;position:relative;cursor:zoom-in}
+.original:focus-visible{outline-offset:-4px}
+.world figcaption{display:grid;gap:4px;text-align:left;padding:20px 0 0}
+.world b{color:var(--gold);font-size:21px}
+.world span{color:var(--fog)}
+.gallery.enhanced{grid-template-columns:2.35fr 1fr;align-items:start}
+.picker{display:grid;gap:5px}
+.picker button{display:flex;text-align:left;align-items:center;gap:14px;padding:7px 12px;font-weight:600;line-height:1.28;color:var(--fog);border-left:4px solid transparent}
+.picker img{width:68px;height:38px;object-fit:cover}
+.picker button:hover{color:white;background:#272441}
+.picker button[aria-pressed=true]{background:#203140;border-color:var(--mint);color:var(--mint)}
+dialog{color:var(--light);background:var(--night);padding:0;border:2px solid #49415a;width:min(94vw,1500px);max-height:96dvh;overflow:auto}
+dialog::backdrop{background:#050611ef}
+body:has(dialog[open]){overflow:hidden}
+dialog img{max-height:calc(94dvh - 86px);object-fit:contain}
+dialog button,#menu{width:42px;height:42px;display:grid;place-items:center}
+.close{position:absolute;right:8px;top:8px;font-size:30px;background:#0e0e21df;line-height:1;z-index:1}
+.strip{padding:10px;justify-content:space-between}
+.strip button:last-child{transform:rotate(180deg)}
+dialog button:hover{color:var(--mint)}
+.gear{grid-template-columns:1fr 1fr}
+.gear p+p,#contact .lede{margin-top:14px}
+.resources{display:grid;grid-template-columns:1.3fr 1fr;gap:6%;align-items:start;margin-top:36px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 26px;font-size:16px}
+dt{font-weight:600}
+.press{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.press a{padding:16px 10px 16px 17px;color:var(--light);display:flex;align-items:center;background:#24223e;gap:10px;font-size:16px;text-decoration:none}
+.press svg{width:17px;height:17px;color:var(--mint)}
+#contact{max-width:660px}
+#contact .social{margin-top:26px;display:inline-flex;gap:12px}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:#b5b4ca}
+footer .wrap{gap:24px}
+footer .studio img{width:78px}
+footer span:last-of-type{margin-left:auto}
+footer a:last-child{transform:rotate(90deg);display:flex;padding:10px}
+@media(min-width:1711px){.scene{mask-image:linear-gradient(to right,transparent,black 15% 85%,transparent);width:1710px;left:50%;transform:translateX(-50%)}}
+@media(max-width:1120px){
+ .grid{grid-template-columns:1fr 1fr;gap:30px 52px}
+ .gallery.enhanced{gap:22px;grid-template-columns:2fr 1fr}
+ .picker button{padding:5px 8px;font-size:16px;gap:10px}
+ .picker img{width:56px;height:32px}
+ .resources{grid-template-columns:1.1fr 1fr;gap:4%}
+ .tools{gap:8px}.bar{width:94%}.tools .social{display:none}
+ .split{gap:4%}
+ .intro{grid-template-columns:1fr 1fr}
+ .center{padding-bottom:54px}
+}
+@media(max-width:900px){
+ .split,.resources{grid-template-columns:auto;gap:38px}
+ .split,.resources,#features{max-width:700px}
+ .bar{height:auto;min-height:64px;flex-wrap:wrap;width:90%}
+ .tools{min-height:64px}
+ .bar .studio img{width:86px}
+ nav{position:static;transform:none;order:3;width:100%;flex-wrap:wrap;justify-content:center;padding:8px 0 18px;gap:10px 24px}
+ .bar.enhanced nav:not(.open){display:none}
+ .bar.enhanced nav{position:absolute;top:100%;left:-6%;width:112%;background:#0d0d1e;border-bottom:2px solid var(--line);padding:12px 6% 20px}
+ .bar.enhanced nav a{padding:6px}
+ #menu{margin-right:-10px}
+ header:has(.bar:not(.enhanced)){position:relative}
+ .hero{--land:1060px}
+ h1{width:min(76%,540px)}
+ .gallery.enhanced{grid-template-columns:1fr}
+ .picker{grid-template-columns:repeat(2,1fr)}
+ .picker img{width:66px;height:37px}
+ .world figcaption{text-align:center;padding-top:14px}
+ .enhanced figcaption{min-height:104px}
+ .gear img{max-width:550px;margin:auto}
+ footer .wrap{flex-wrap:wrap;gap:12px}
+ footer span:last-of-type{order:4;width:100%;text-align:center}
+}
+@media(min-width:901px){#menu{display:none}}
+@media(max-width:620px){
+ body{font-size:16px}
+ .bar .studio img{width:78px}
+ .primary.mini{font-size:14px;min-height:38px;padding:8px 12px 11px}
+ .hero{--land:167vw}
+ .scene{background-size:var(--land) auto;mask-image:linear-gradient(#000 45vw,transparent 84vw)}
+ h1{width:96%}
+ .center{padding-top:30vw;padding-bottom:48px}
+ .hero p{font-size:17px;margin:8px auto 0;max-width:24em}
+ .actions{flex-direction:column;margin:23px auto 19px;gap:13px}
+ .primary:not(.mini),.secondary{width:min(82%,324px);font-size:18px;min-height:54px}
+ .primary:not(.mini){min-height:62px}
+ .hero .primary small{font-size:12px}
+ .steam{font-size:14px}.steam:before,.steam:after{width:26px}
+ .rule img{width:36px}
+ .grid,.gallery,.press{grid-template-columns:1fr;gap:20px}
+ .grid{margin-top:36px}
+ article{padding-top:18px}
+ article svg{float:left;width:24px;height:24px;margin:0 13px 0 0}
+ article ul{clear:both;margin-top:12px}
+ h2{font-size:29px}h3{font-size:20px}
+ .pad{padding-block:54px}
+ .picker button{font-size:14px;padding:9px 5px;gap:6px}
+ .picker img{width:36px;height:28px}
+ .enhanced figcaption{min-height:132px}
+ .resources{margin-top:18px;gap:26px}
+ dl{font-size:15px;gap:10px 14px}
+ .press{gap:7px}
+ .press a{padding:12px 16px}
+ .start{width:64px;height:48px}
+ #contact a{overflow-wrap:anywhere}
+}
+@media(max-width:370px){.picker img{display:none}.picker button{padding-left:10px}.primary.mini svg{display:none}}
+@media(max-width:900px) and (max-height:490px){.picker button{font-size:14px;padding-block:8px}.picker img{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .primary,.secondary,.start{transition:transform .16s ease-out}
+ .primary:hover,.secondary:hover,.start:hover{transform:translateY(-2px)}
+}
 
-/* top bar */
-.bar{position:sticky;top:0;z-index:10;background:rgba(18,10,34,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:1.5rem;height:58px}
-.studio{font:900 1.05rem var(--head);letter-spacing:.18em;color:var(--paper);text-decoration:none;white-space:nowrap}
-.studio{display:flex;align-items:center}
-.studio img{height:42px;width:auto;image-rendering:pixelated}
-footer .studio img{height:34px}
-.bar nav{margin-left:auto;display:flex;gap:1.25rem;overflow-x:auto}
-.bar nav a{color:var(--muted);text-decoration:none;font-size:.92rem;white-space:nowrap}
-.bar nav a:hover{color:var(--paper)}
-@media (max-width:600px){.bar nav{display:none}}
-
-/* hero */
-.hero{position:relative;min-height:min(78vh,720px);display:grid;place-items:center;text-align:center;overflow:hidden;
-  background:#2a1540 url(assets/hero.png?v=dec14) center bottom/cover no-repeat}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,34,.5) 0%,rgba(18,10,34,.58) 45%,rgba(18,10,34,.85) 88%,var(--night) 100%)}
-.hero .in{position:relative;z-index:1;padding:4rem 0 5rem}
-.hero .logo{width:min(720px,86vw);margin:0 auto 1.4rem;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
-.hero p{font-size:clamp(1.02rem,1.9vw,1.25rem);max-width:46ch;margin:0 auto 1.8rem;text-shadow:0 2px 0 rgba(0,0,0,.55)}
-.ctas{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.4rem;border-radius:6px;font:800 .98rem var(--head);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer}
-.btn.steam{background:linear-gradient(180deg,#ffcf6b,var(--ember));color:#2b1206;box-shadow:0 4px 0 var(--rust)}
-.btn.steam[aria-disabled="true"]{cursor:default}
-.btn.demo{background:linear-gradient(180deg,#9af7d6,#4fd9a8);color:#10241d;box-shadow:0 4px 0 #2a8f6c}
-.btn.ghost{background:rgba(18,10,34,.6);color:var(--paper);box-shadow:inset 0 0 0 2px rgba(246,234,215,.5)}
-.btn small{font:600 .72rem var(--body);letter-spacing:0;text-transform:none;opacity:.8}
-
-section{padding:4.5rem 0;scroll-margin-top:58px}
-.alt{background:var(--night2)}
-
-/* trailer */
-.video{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);border:1px solid var(--line);background:#000}
-.video video{width:100%;display:block;aspect-ratio:16/9}
-
-/* features */
-.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:1.3rem 1.3rem 1.1rem}
-.card h3{color:var(--mint)}
-.card ul{margin:0;padding-left:1.1rem;color:var(--muted)}
-.card li{margin:.25rem 0}
-
-/* worlds */
-.worlds{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.world{margin:0;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.world button{all:unset;display:block;cursor:zoom-in;width:100%}
-.world img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .25s}
-.world button:hover img,.world button:focus-visible img{transform:scale(1.03)}
-.world button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
-.world figcaption{padding:.85rem 1rem 1rem}
-.world b{display:block;font:800 1rem var(--head);letter-spacing:.05em;color:var(--sun)}
-.world span{color:var(--muted);font-size:.95rem}
-.map-wide{margin-bottom:1.4rem}
-.map-wide img{aspect-ratio:1920/1056}
-.tag{display:inline-block;margin-left:.4rem;padding:.05rem .45rem;border-radius:4px;background:var(--plum);color:var(--paper);font:700 .68rem var(--body);letter-spacing:.06em;vertical-align:middle}
-
-/* rusty */
-.split{display:grid;gap:2.5rem;grid-template-columns:1.1fr .9fr;align-items:center}
-.split img{border-radius:10px;border:1px solid var(--line)}
-@media (max-width:820px){.split{grid-template-columns:1fr}}
-
-/* facts + press */
-.facts{display:grid;grid-template-columns:max-content 1fr;gap:.45rem 1.4rem;margin:0}
-.facts dt{color:var(--muted)}
-.facts dd{margin:0}
-.press{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
-.press a{padding:.45rem .8rem;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);text-decoration:none;color:var(--paper);font-size:.92rem}
-.press a:hover{border-color:var(--sun)}
-
-footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
-footer .social{display:inline-flex;align-items:center;gap:.45rem;color:var(--paper);text-decoration:none}
-footer .social:hover{color:var(--sun)}
-
-/* lightbox */
-dialog{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh}
-dialog::backdrop{background:rgba(6,3,12,.92)}
-dialog img{max-width:96vw;max-height:88vh;width:auto;border-radius:6px}
-dialog p{text-align:center;color:var(--paper);margin:.6rem 0 0}
-dialog button{position:fixed;top:14px;right:18px;background:none;border:0;color:var(--paper);font-size:2rem;cursor:pointer}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.world img{transition:none}}
 </style>
 </head>
-<body>
-
-<header class="bar">
-  <div class="wrap">
-    <a class="studio" href="#top"><img src="assets/dashright-logo.svg" alt="Dash Right" width="61" height="25"></a>
-    <nav aria-label="Sections">
+<body id="top">
+<header>
+ <div class="bar wrap">
+  <a class="studio" href="#top"><img src="assets/dashright-logo.svg" alt="Dash Right" width="61" height="25"></a>
+  <div class="tools">
+   <a class="social" href="https://x.com/DashRightGames" target="_blank" rel="noopener me" aria-label="Dash Right on X (@DashRightGames)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@DashRightGames</span></a>
+   <a class="btn primary mini" href="https://dashright.itch.io/oxidojo" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M7 1h2v7h2V6h2v2h-2v2H9v2H7v-2H5V8H3V6h2v2h2zM1 11h2v2h10v-2h2v4H1z"/></svg>Free demo</a>
+   <button id="menu" aria-label="Menu" aria-controls="sections" aria-expanded="false" hidden><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M0 2h16v2H0zM0 7h16v2H0zM0 12h16v2H0z"/></svg></button>
+  </div>
+  <nav id="sections" aria-label="Sections">
       <a href="#trailer">Trailer</a>
       <a href="#features">Features</a>
       <a href="#worlds">Worlds</a>
       <a href="#press">Press</a>
       <a href="#contact">Contact</a>
     </nav>
-  </div>
+ </div>
 </header>
-
-<main id="top">
-  <div class="hero">
-    <div class="in wrap">
-      <h1 style="margin:0"><img class="logo" src="assets/logo.png?v=dec15" alt="Oxidojo" width="1280" height="360"></h1>
-      <p>A precision platformer about Verdi, a young ninja, and the rusty old champion who built every trap to stop you.</p>
-      <div class="ctas">
-        <!-- When the Steam page is live: set href to the store URL, remove aria-disabled, change the label to "Wishlist on Steam". -->
-        <a class="btn demo" href="https://dashright.itch.io/oxidojo" target="_blank" rel="noopener">Free demo <small>Windows</small></a>
-        <a class="btn demo" href="https://dashright.itch.io/oxidojo" target="_blank" rel="noopener">Free demo <small>Linux</small></a>
-        <a class="btn steam" id="steam" aria-disabled="true" role="link">Coming soon to Steam</a>
-        <a class="btn ghost" href="#trailer">Watch the trailer</a>
-      </div>
-    </div>
+<main>
+ <div class="hero">
+  <div class="scene"></div>
+  <div class="center">
+   <h1><img src="assets/logo.png?v=valley1" alt="Oxidojo" width="1280" height="360" fetchpriority="high"></h1>
+   <p>A precision platformer about Verdi, a young ninja, and the rusty old champion who built every trap to stop you.</p>
+   <div class="actions">
+    <a class="btn primary" href="https://dashright.itch.io/oxidojo" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M7 1h2v7h2V6h2v2h-2v2H9v2H7v-2H5V8H3V6h2v2h2zM1 11h2v2h10v-2h2v4H1z"/></svg><span>Free demo<small>Windows &amp; Linux</small></span></a>
+    <a class="btn secondary" href="#trailer"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M3 1h2v1h2v1h2v1h2v1h2v2h2v2h-2v2h-2v1H9v1H7v1H5v1H3z"/></svg>Watch the trailer</a>
+   </div>
+   <!-- When the Steam page is live: set href to the store URL, remove aria-disabled, change the label to "Wishlist on Steam". -->
+   <a class="btn steam" id="steam" aria-disabled="true" role="link"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0a12 12 0 0 0-11.94 10.8l6.42 2.64a3.5 3.5 0 0 1 2.13-.66l2.87-4.18a4.98 4.98 0 1 1 4.98 5.08l-4.37 3.07a3.67 3.67 0 0 1-7.25.33L.3 15.2A12 12 0 1 0 12 0M5.86 17.5a2.79 2.79 0 1 0 1.56-3.8l1.94.8a2.05 2.05 0 0 1-1.56 3.8zm7.25-8.88a3.36 3.36 0 1 0 6.72 0 3.36 3.36 0 0 0-6.72 0m.87 0a2.49 2.49 0 1 1 4.98 0 2.49 2.49 0 0 1-4.98 0"/></svg>Coming soon to Steam</a>
   </div>
-
-  <section id="trailer">
-    <div class="wrap">
-      <h2>Trailer</h2>
-      <div class="video">
-        <video controls preload="none" playsinline poster="assets/poster.jpg?v=dec14">
+ </div>
+ <div class="rule" aria-hidden="true"><img src="assets/verdi.png" width="48" height="54" alt=""></div>
+ <section class="wrap pad" id="features">
+  <div class="intro split">
+   <div id="trailer" class="frame" role="region" aria-label="Trailer"><video controls preload="none" playsinline poster="assets/poster.jpg?v=dec14">
           <source src="assets/trailer.mp4?v=dec15" type="video/mp4">
           Your browser can't play this video. <a href="assets/trailer.mp4?v=dec15">Download the trailer</a>.
-        </video>
-      </div>
-    </div>
-  </section>
-
-  <section id="features" class="alt">
-    <div class="wrap">
-      <h2>Learn it. Then beat it.</h2>
-      <p class="lede">Rusty held the title for forty years, and every room of his dojo was built to keep it that way. You are Verdi, a rookie ninja with a brand-new forehead plate. He is the old champion with a rusted one, and he talks. A lot. Usually about how you just died.</p>
-      <div class="grid">
-        <div class="card">
+        </video><button class="start" aria-label="Watch the trailer" hidden><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M3 1h2v1h2v1h2v1h2v1h2v2h2v2h-2v2h-2v1H9v1H7v1H5v1H3z"/></svg></button></div>
+   <div class="story"><div class="kicker">Features</div><h2>Learn it. Then beat it.</h2>
+      <p class="lede">Rusty held the title for forty years, and every room of his dojo was built to keep it that way. You are Verdi, a rookie ninja with a brand-new forehead plate. He is the old champion with a rusted one, and he talks. A lot. Usually about how you just died.</p></div>
+  </div>
+  <div class="grid"><article><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0h5v2h-1v2h-1v2h4v2h-2v2h-2v2H9v2H7v2H5v-3h1v-3H1V8h2V6h2V4h1V2h2z"/></svg>
           <h3>Tight and fast</h3>
           <ul>
             <li>96 rooms across 8 worlds</li>
@@ -169,24 +262,21 @@ dialog button{position:fixed;top:14px;right:18px;background:none;border:0;color:
             <li>Nothing moves until you do</li>
             <li>Every world ends in a chase</li>
           </ul>
-        </div>
-        <div class="card">
+        </article><article><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M4 2h8v2h2v2h1v6h-2v2h-2v-2H9v2H7v-2H5v2H3v-2H1V6h1V4h2zM4 7v3h2V7zm6 0v3h2V7z"/></svg>
           <h3>Die, learn, retry</h3>
           <ul>
             <li>Back in the room in under a second</li>
             <li>Death marks show where you fell</li>
             <li>A ghost replay of all your attempts after each clear</li>
           </ul>
-        </div>
-        <div class="card">
+        </article><article><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M6 0h4v2H9v1h3v1h1V3h2v2h-1v2h1v5h-2v2h-2v1H5v-1H3v-2H1V7h1V5h2V4h1V3h2V2H6zM5 6v1H4v5h2v1h4v-1h2V7h-1V6zM7 7h2v2h2v2H7z"/></svg>
           <h3>Beat Rusty's time</h3>
           <ul>
             <li>Rusty's own record on every room</li>
             <li>Finish faster and he gives up a little of his pride</li>
             <li>A speedrun mode for whole worlds</li>
           </ul>
-        </div>
-        <div class="card">
+        </article><article><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M2 1h11v1h2v4h-3v7h-2v2H1v-1H0v-4h3V3H2zM5 4v1h5V4zm0 3v1h5V7zM2 11v2h6v-2z"/></svg>
           <h3>Secrets off the safe path</h3>
           <ul>
             <li>84 scrolls to collect, some in plain sight, some far off the safe path</li>
@@ -194,51 +284,39 @@ dialog button{position:fixed;top:14px;right:18px;background:none;border:0;color:
             <li>A secret world under the lake</li>
             <li>Ferro, Rusty's old student, will show you the way</li>
           </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="worlds">
-    <div class="wrap">
-      <h2>Eight worlds, eight sets of rules</h2>
+        </article></div>
+ </section>
+ <section id="worlds" class="band pad">
+  <div class="wrap">
+   <div class="kicker">Worlds</div><h2>Eight worlds, eight sets of rules</h2>
       <p class="lede">Each world is built around one clear idea, then twists it until it bites.</p>
-      <figure class="world map-wide"><button data-full="assets/world_map.png?v=dec14" aria-label="Enlarge the world map"><img src="assets/world_map.png?v=dec14" alt="The world map: one island with a road from the Wildwood forest past bamboo, mountains, a frozen lake, ruins and crystal caves up to Rusty's Dojo, and a cloud hiding a secret" loading="lazy" width="1920" height="1056"></button>
+   <div class="gallery"><figure class="world map-wide"><a href="assets/world_map.png?v=dec14" aria-label="Enlarge the world map"><img src="assets/world_map.png?v=dec14" alt="The world map: one island with a road from the Wildwood forest past bamboo, mountains, a frozen lake, ruins and crystal caves up to Rusty's Dojo, and a cloud hiding a secret" loading="lazy" width="1920" height="1056"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
         <figcaption><b>One island, one road</b><span>Walk from the Wildwood up to Rusty's Dojo. His old students wait along the way, and something sleeps under the clouds.</span></figcaption></figure>
-      <div class="worlds">
-        <figure class="world"><button data-full="assets/shots/01_wildwood_chase.png?v=dec14" aria-label="Enlarge The Wildwood screenshot"><img src="assets/shots/01_wildwood_chase.png?v=dec14" alt="Verdi, the rookie ninja, runs from a rolling wall of logs in the night forest" loading="lazy" width="1920" height="1080"></button>
+<figure class="world"><a href="assets/shots/01_wildwood_chase.png?v=dec14" aria-label="Enlarge The Wildwood screenshot"><img src="assets/shots/01_wildwood_chase.png?v=dec14" alt="Verdi, the rookie ninja, runs from a rolling wall of logs in the night forest" loading="lazy" width="1920" height="1080"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
           <figcaption><b>The Wildwood</b><span>Saws, darts and floors you shouldn't trust.</span></figcaption></figure>
-        <figure class="world"><button data-full="assets/shots/02_bamboo_stalks.png?v=dec14" aria-label="Enlarge Bamboo Valley screenshot"><img src="assets/shots/02_bamboo_stalks.png?v=dec14" alt="Bamboo Valley level with growing spikes" loading="lazy" width="1920" height="1080"></button>
+<figure class="world"><a href="assets/shots/02_bamboo_stalks.png?v=dec14" aria-label="Enlarge Bamboo Valley screenshot"><img src="assets/shots/02_bamboo_stalks.png?v=dec14" alt="Bamboo Valley level with growing spikes" loading="lazy" width="1920" height="1080"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
           <figcaption><b>Bamboo Valley</b><span>The ground has teeth, and they grow.</span></figcaption></figure>
-        <figure class="world"><button data-full="assets/shots/03_wind_peaks.png?v=dec14" aria-label="Enlarge Wind Peaks screenshot"><img src="assets/shots/03_wind_peaks.png?v=dec14" alt="Wind Peaks level with gusts across the mountains" loading="lazy" width="1920" height="1080"></button>
+<figure class="world"><a href="assets/shots/03_wind_peaks.png?v=dec14" aria-label="Enlarge Wind Peaks screenshot"><img src="assets/shots/03_wind_peaks.png?v=dec14" alt="Wind Peaks level with gusts across the mountains" loading="lazy" width="1920" height="1080"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
           <figcaption><b>Wind Peaks</b><span>Gusts on the beat, stronger than your legs.</span></figcaption></figure>
-        <figure class="world"><button data-full="assets/shots/04_frozen_lake.png?v=dec14" aria-label="Enlarge Frozen Lake screenshot"><img src="assets/shots/04_frozen_lake.png?v=dec14" alt="Frozen Lake level with slippery ice" loading="lazy" width="1920" height="1080"></button>
+<figure class="world"><a href="assets/shots/04_frozen_lake.png?v=dec14" aria-label="Enlarge Frozen Lake screenshot"><img src="assets/shots/04_frozen_lake.png?v=dec14" alt="Frozen Lake level with slippery ice" loading="lazy" width="1920" height="1080"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
           <figcaption><b>Frozen Lake</b><span>Ice you can't stop on, saws sliding under it.</span></figcaption></figure>
-        <figure class="world"><button data-full="assets/shots/05_sunken_ruins.png?v=dec14" aria-label="Enlarge Sunken Ruins screenshot"><img src="assets/shots/05_sunken_ruins.png?v=dec14" alt="Sunken Ruins level with rising water" loading="lazy" width="1920" height="1080"></button>
+<figure class="world"><a href="assets/shots/05_sunken_ruins.png?v=dec14" aria-label="Enlarge Sunken Ruins screenshot"><img src="assets/shots/05_sunken_ruins.png?v=dec14" alt="Sunken Ruins level with rising water" loading="lazy" width="1920" height="1080"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
           <figcaption><b>Sunken Ruins</b><span>A tide that floods the way, basin by basin.</span></figcaption></figure>
-        <figure class="world"><button data-full="assets/shots/07_crystal_caves.png?v=dec14" aria-label="Enlarge Crystal Caves screenshot"><img src="assets/shots/07_crystal_caves.png?v=dec14" alt="Crystal Caves level lit by glowing crystals" loading="lazy" width="1920" height="1080"></button>
+<figure class="world"><a href="assets/shots/07_crystal_caves.png?v=dec14" aria-label="Enlarge Crystal Caves screenshot"><img src="assets/shots/07_crystal_caves.png?v=dec14" alt="Crystal Caves level lit by glowing crystals" loading="lazy" width="1920" height="1080"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
           <figcaption><b>Crystal Caves</b><span>The only light comes from crystals, lasers and orbs.</span></figcaption></figure>
-        <figure class="world"><button data-full="assets/shots/08_rustys_dojo.png?v=dec14" aria-label="Enlarge Rusty's Dojo screenshot"><img src="assets/shots/08_rustys_dojo.png?v=dec14" alt="Rusty's Dojo, the final world" loading="lazy" width="1920" height="1080"></button>
+<figure class="world"><a href="assets/shots/08_rustys_dojo.png?v=dec14" aria-label="Enlarge Rusty's Dojo screenshot"><img src="assets/shots/08_rustys_dojo.png?v=dec14" alt="Rusty's Dojo, the final world" loading="lazy" width="1920" height="1080"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
           <figcaption><b>Rusty's Dojo</b><span>Everything at once, and the old man himself.</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap split">
-      <div>
-        <h2>Made for a controller</h2>
+</div>
+  </div>
+ </section>
+ <section class="wrap pad split gear">
+  <div><h2>Made for a controller</h2>
         <p>Full Xbox and PlayStation controller support with the right button prompts, and fine on a keyboard. Change any control in Settings.</p>
-        <p class="lede">Original synthesized music for every world, from a quiet forest at night to a full taiko battle in the dojo.</p>
-      </div>
-      <img src="assets/capsule.png?v=dec15" alt="Oxidojo key art: the letters of the name are iron platforms full of saws and thorns; Verdi, the rookie ninja, dashes over them while Rusty watches from the last letter" loading="lazy" width="1232" height="706">
-    </div>
-  </section>
-
-  <section id="press">
-    <div class="wrap">
-      <h2>Press kit</h2>
-      <dl class="facts">
+        <p class="lede">Original synthesized music for every world, from a quiet forest at night to a full taiko battle in the dojo.</p></div>
+  <img src="assets/capsule.png?v=valley1" width="1232" height="706" loading="lazy" alt="Verdi and Rusty face each other across the dojo at sunset.">
+ </section>
+ <section class="band pad" id="press">
+  <div class="wrap"><h2>Press kit</h2><div class="resources"><dl class="facts">
         <dt>Game</dt><dd>Oxidojo</dd>
         <dt>Developer</dt><dd>Dash Right</dd>
         <dt>Genre</dt><dd>Precision platformer, single player</dd>
@@ -247,56 +325,116 @@ dialog button{position:fixed;top:14px;right:18px;background:none;border:0;color:
         <dt>Demo</dt><dd><a href="https://dashright.itch.io/oxidojo">Free on itch.io</a> (World 1, Windows and Linux)</dd>
         <dt>Languages</dt><dd>English, Simplified Chinese, Japanese, Korean, Russian, Spanish, Brazilian Portuguese, German, French, Polish, Arabic</dd>
         <dt>Input</dt><dd>Controller (Xbox, PlayStation) and keyboard</dd>
-      </dl>
-      <div class="press">
-        <a href="assets/logo.png?v=dec15" download>Logo (PNG)</a>
-        <a href="assets/dashright-logo.png" download>Studio logo (PNG)</a>
-        <a href="assets/capsule.png?v=dec15" download>Key art</a>
-        <a href="assets/hero.png" download>Wide banner</a>
-        <a href="assets/trailer.mp4?v=dec15" download>Trailer (MP4)</a>
+      </dl><div class="press">
+        <a href="assets/logo.png?v=valley1" download><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M7 1h2v7h2V6h2v2h-2v2H9v2H7v-2H5V8H3V6h2v2h2zM1 11h2v2h10v-2h2v4H1z"/></svg>Logo (PNG)</a>
+        <a href="assets/dashright-logo.png" download><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M7 1h2v7h2V6h2v2h-2v2H9v2H7v-2H5V8H3V6h2v2h2zM1 11h2v2h10v-2h2v4H1z"/></svg>Studio logo (PNG)</a>
+        <a href="assets/capsule.png?v=valley1" download><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M7 1h2v7h2V6h2v2h-2v2H9v2H7v-2H5V8H3V6h2v2h2zM1 11h2v2h10v-2h2v4H1z"/></svg>Key art</a>
+        <a href="assets/hero.png" download><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M7 1h2v7h2V6h2v2h-2v2H9v2H7v-2H5V8H3V6h2v2h2zM1 11h2v2h10v-2h2v4H1z"/></svg>Wide banner</a>
+        <a href="assets/trailer.mp4?v=dec15" download><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M7 1h2v7h2V6h2v2h-2v2H9v2H7v-2H5V8H3V6h2v2h2zM1 11h2v2h10v-2h2v4H1z"/></svg>Trailer (MP4)</a>
         <a href="#worlds">Screenshots</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="alt">
-    <div class="wrap">
-      <h2>Contact</h2>
+      </div></div></div>
+ </section>
+ <section class="wrap pad" id="contact">
+  <h2>Contact</h2>
       <p>Support, press and creators: <a href="mailto:support@dashrightgames.com">support@dashrightgames.com</a></p>
       <p class="lede">Privacy: this website uses no cookies, analytics or trackers. Oxidojo keeps your progress on your own computer.</p>
-    </div>
-  </section>
+  <a class="social" href="https://x.com/DashRightGames" target="_blank" rel="noopener me" aria-label="Dash Right on X (@DashRightGames)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@DashRightGames</span></a>
+ </section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <a class="studio" href="#top"><img src="assets/dashright-logo.svg" alt="Dash Right" width="61" height="25" loading="lazy"></a>
-    <span>© 2026 Dash Right</span>
-    <a class="social" href="https://x.com/DashRightGames" target="_blank" rel="noopener me" aria-label="Dash Right on X (@DashRightGames)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@DashRightGames</span></a>
-    <span>Oxidojo is in development. Details may change before release.</span>
-  </div>
+ <div class="wrap"><a class="studio" href="#top"><img src="assets/dashright-logo.svg" alt="Dash Right" width="61" height="25"></a><span>© 2026 Dash Right</span>
+ <span>Oxidojo is in development. Details may change before release.</span>
+ <a href="#top" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M10 1h2v2h-2v2H8v2H6v2h2v2h2v2h2v2h-2v-1H8v-2H6v-2H4V6h2V4h2V2h2z"/></svg></a></div>
 </footer>
-
-<dialog id="lb" aria-label="Screenshot">
-  <button type="button" aria-label="Close">×</button>
-  <img alt="">
-  <p></p>
+<dialog aria-label="Screenshots">
+ <button class="close" aria-label="Close">×</button>
+ <a class="original" target="_blank" rel="noopener" aria-label="Open original screenshot in a new tab"><img alt=""><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg></a>
+ <div class="strip">
+  <button aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M10 1h2v2h-2v2H8v2H6v2h2v2h2v2h2v2h-2v-1H8v-2H6v-2H4V6h2V4h2V2h2z"/></svg></button>
+  <p aria-live="polite"></p>
+  <button aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M10 1h2v2h-2v2H8v2H6v2h2v2h2v2h2v2h-2v-1H8v-2H6v-2H4V6h2V4h2V2h2z"/></svg></button>
+ </div>
 </dialog>
-
 <script>
-(function(){
-  var lb=document.getElementById('lb'), img=lb.querySelector('img'), cap=lb.querySelector('p');
-  document.querySelectorAll('.world button').forEach(function(b){
-    b.addEventListener('click',function(){
-      var t=b.querySelector('img');
-      img.src=b.dataset.full; img.alt=t.alt;
-      cap.textContent=b.parentNode.querySelector('b').firstChild.textContent.trim();
-      lb.showModal();
-    });
-  });
-  lb.querySelector('button').addEventListener('click',function(){lb.close()});
-  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
-})();
+(() => {
+ const one = s => document.querySelector(s)
+ const menu = one('#menu'), nav = one('nav')
+ const setMenu = open => {
+   menu.setAttribute('aria-expanded', String(open))
+   nav.classList.toggle('open',open)
+ }
+ one('.bar').classList.add('enhanced')
+ menu.hidden = false
+ menu.onclick = () => setMenu(!nav.classList.contains('open'))
+ document.addEventListener('click',e => { if(!menu.contains(e.target))setMenu(false) })
+ document.addEventListener('keydown',e => {
+   if(e.key==='Escape' && nav.classList.contains('open')){setMenu(false);menu.focus()}
+ })
+ document.addEventListener('focusin',e => {if(!one('header').contains(e.target))setMenu(false)})
+ const video = one('video'), play = one('.start')
+ video.controls=false
+ play.hidden=false
+ const start = () => {
+   video.controls=true
+   play.hidden=true
+   video.play().catch(()=>{video.controls=true})
+ }
+ play.onclick=start
+ video.addEventListener('play',()=>{video.controls=true;play.hidden=true})
+ video.onclick=()=>{if(!video.controls)start()}
+ video.addEventListener('ended',()=>{video.controls=false;play.hidden=false})
+ const gallery = one('.gallery'), figures=[...gallery.querySelectorAll('figure')]
+ const picker=document.createElement('div'), dialog=one('dialog'), photo=one('dialog img')
+ picker.className='picker'
+ picker.setAttribute('role','group')
+ picker.setAttribute('aria-label','Worlds')
+ let current=0
+ const select = i => {
+   current=(i+figures.length)%figures.length
+   figures.forEach((f,j)=>{
+     f.hidden=current!==j
+     picker.children[j].setAttribute('aria-pressed',String(j===current))
+   })
+   if(dialog.open){
+     const f=figures[current], img=f.querySelector('img')
+     one('.original').href=img.src
+     photo.src=img.src
+     photo.alt=img.alt
+     one('.strip p').textContent=f.querySelector('b').textContent
+   }
+ }
+ figures.forEach((f,i)=>{
+   const item=document.createElement('button'),thumb=f.querySelector('img').cloneNode()
+   thumb.alt=''
+   item.append(thumb,f.querySelector('b').textContent)
+   item.onclick=()=>{
+     select(i)
+     const bounds=figures[i].getBoundingClientRect()
+     if(bounds.top<one('header').offsetHeight || bounds.bottom>innerHeight)
+       figures[i].scrollIntoView({block:'start'})
+   }
+   picker.append(item)
+   if(dialog.showModal)f.querySelector('a').onclick=e=>{
+     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+     e.preventDefault()
+     dialog.showModal()
+     select(i)
+   }
+ })
+ gallery.append(picker)
+ gallery.classList.add('enhanced')
+ select(0)
+ one('.strip button:first-child').onclick=()=>select(current-1)
+ one('.strip button:last-child').onclick=()=>select(current+1)
+ one('.close').onclick=()=>dialog.close()
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+ dialog.onclose=()=>figures[current].querySelector('a').focus({preventScroll:true})
+ dialog.onkeydown=e=>{
+   if(e.key==='ArrowLeft')select(current-1)
+   if(e.key==='ArrowRight')select(current+1)
+ }
+})()
+
 </script>
 </body>
 </html>
